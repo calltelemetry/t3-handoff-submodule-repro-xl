@@ -1,0 +1,75 @@
+[submodule "big"]
+	path = big
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-fixture.git
+[submodule "chunk-01"]
+	path = chunk-01
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-02"]
+	path = chunk-02
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-03"]
+	path = chunk-03
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-04"]
+	path = chunk-04
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-05"]
+	path = chunk-05
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-06"]
+	path = chunk-06
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-07"]
+	path = chunk-07
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-08"]
+	path = chunk-08
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-09"]
+	path = chunk-09
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-10"]
+	path = chunk-10
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-11"]
+	path = chunk-11
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-12"]
+	path = chunk-12
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-13"]
+	path = chunk-13
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-14"]
+	path = chunk-14
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-15"]
+	path = chunk-15
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-16"]
+	path = chunk-16
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-17"]
+	path = chunk-17
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-18"]
+	path = chunk-18
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-19"]
+	path = chunk-19
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-20"]
+	path = chunk-20
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-21"]
+	path = chunk-21
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-22"]
+	path = chunk-22
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-23"]
+	path = chunk-23
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
+[submodule "chunk-24"]
+	path = chunk-24
+	url = https://github.com/calltelemetry/t3-handoff-submodule-repro-medium.git
