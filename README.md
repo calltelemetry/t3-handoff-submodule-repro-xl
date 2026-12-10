@@ -1,6 +1,6 @@
 # XL repro — T3 handoff submodule budget
 
-Companion to **pingdotgg/t3code#52796**. 25 gitlinks: one 2 GB fixture plus 24 copies
+Companion to **pingdotgg/t3code#52796**. 47 gitlinks: one 2 GB fixture plus 46 copies
 of a 60k-file fixture, all landing on the single shared **120 000 ms** deadline that
 `HandoffGit.checkOutAndVerifySubmodules` derives from the literal `12e4`.
 
@@ -15,14 +15,16 @@ BUDGET_MS=1200000 scripts/replay-120s.sh     # expect PASS with a larger budget
 The script performs the same sequence T3 does — full-history `clone --no-checkout
 --separate-git-dir`, then a detached checkout, in declaration order, each step given
 only what is left of the budget — and prints per-submodule clone/checkout seconds.
-It needs ~11 GB of disk and ~2 GB of transfer.
+It needs ~16 GB of disk and ~2.5 GB of transfer.
 
 ## Why 25
 
-Measured cost per submodule on a laptop SSD with the pack already local: the 2 GB
-fixture is **42 s** (9.5 s clone + 32.4 s checkout); each 60k-file fixture is **~9 s**.
-So the list alone is well past 120 s, and over the network the pack download
-(~505 MB + 24 × 43 MB) pushes it further. `big` comes first, so by the time the
+Measured on an 8-vCPU Linux host, pack over the network: `big` **38 s**, each
+`chunk-*` **2–7 s**. With 25 gitlinks that totals **144.5 s** of work, which already
+fails the 120 s budget at module 15 — but only by 20 %, so a faster machine could
+scrape through. At 47 gitlinks the same shape is ≈ **240 s**, i.e. ~2× the budget,
+which no plausible hardware finishes in 120 s. Transfer ≈ 505 MB + 46 × 43 MB ≈
+2.5 GB; disk ≈ 16 GB. `big` comes first, so by the time the
 chunks are reached the budget is long gone — which is the shape of the reported
 failure in a ~40-submodule workspace.
 
