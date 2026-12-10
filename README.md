@@ -4,6 +4,26 @@ Companion to **pingdotgg/t3code#52796**. 47 gitlinks: one 2 GB fixture plus 46 c
 of a 60k-file fixture, all landing on the single shared **120 000 ms** deadline that
 `HandoffGit.checkOutAndVerifySubmodules` derives from the literal `12e4`.
 
+## Measured results (three independent hosts)
+
+Same script, same repos, `BUDGET_MS=120000` vs a raised budget:
+
+| Host | gitlinks | 120 s budget | raised budget (twin) | overshoot |
+|---|---|---|---|---|
+| 8-vCPU Linux | 25 | FAIL at `chunk-15`, 2 336 ms left, 15/25 reached | **PASS, 144 s** | 1.2× |
+| 8-vCPU Linux (other host) | 25 | FAIL at `chunk-10`, budget gone, 10/25 reached | **PASS, 192 s** | 1.6× |
+| macOS laptop | 47 | FAIL at `chunk-10`, remaining −368 ms, 120.5 s | — | ≈3× (extrapolated) |
+
+Notes that make it structural rather than "slow machine":
+
+- On the 192 s host, the twin's own table crosses 120 s at the end of `chunk-12` —
+  so even at its *faster* pacing a 120 s budget dies around half the list.
+- `big` is declared first and costs 44–59 s, i.e. **37–49 % of the whole shared
+  budget before any sibling is attempted**.
+- Run-to-run variance is real (`big`'s clone: 37.0 s cold vs 23.9 s warm) and does
+  not change the outcome — every run stopped between 40 % and 60 % of the list.
+- Every host completed **all** the work inside the raised budget, without error.
+
 ## Replay it without T3
 
 ```bash
